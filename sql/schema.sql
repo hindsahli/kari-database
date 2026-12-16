@@ -2,25 +2,100 @@ create database kari ;
 
 use kari ;
 
+
 CREATE TABLE clients (
-    id_client VARCHAR(10) PRIMARY KEY,
-    nom VARCHAR(30),
-    prenom VARCHAR(30),
-    telephone VARCHAR(13),
-    email VARCHAR(30),
+    id_client VARCHAR(10)  PRIMARY KEY  ,
+    nom VARCHAR(30) NOT NULL ,
+    prenom VARCHAR(30) NOT NULL ,
+    telephone VARCHAR(13) NOT NULL UNIQUE,
+    email VARCHAR(50) UNIQUE ,
     ville VARCHAR(30),
-    date_optention DATE
+    date_permis DATE
+
 );
 
-INSERT INTO clients VALUES
-("C01", "El Amrani", "Karim", "612345601", "karim.elamrani@exemple.ma", "Nador", "2015-06-12"),
-("C02", "Benali", "Sara", "623456702", "sara.benali@exemple.ma", "Nador", "2019-03-04"),
-("C03", "Ouazzani", "Mehdi", "634567803", "mehdi.ouazzani@exemple.ma", "Selouane", "2012-11-20"),
-("C04", "Haddou", "Nadia", "645678904", "nadia.haddou@exemple.ma", "Nador", "2020-09-15"),
-("C05", "Martin", "Julien", "656789005", "julien.martin@exemple.fr", "Lyon", "2010-01-08"),
-("C06", "Ait Brahim", "Youssra", "667890106", "youssra.aitbrahim@exemple.ma", "Zaio", "2018-07-30"),
-("C07", "Tahiri", "Omar", "678901207", "omar.tahiri@exemple.ma", "Nador", "2016-05-22"),
-("C08", "Rahmouni", "Imane", "689012308", "imane.rahmouni@exemple.ma", "Al Hoceima", "2021-02-11"),
-("C09", "Garcia", "Lucia", "690123409", "lucia.garcia@exemple.es", "Malaga", "2014-10-03"),
-("C10", "Bouzid", "Anas", "601234510", "anas.bouzid@exemple.ma", "Nador", "2022-12-01"),
-("C03b", "OUAZZANI", "mehdi", "06 34 56 78 03", "mehdi.ouazzani@exemple.ma", "Selouane", "2012-11-20");
+
+
+CREATE TABLE vehicules (
+    immatriculation VARCHAR(30) PRIMARY KEY  ,
+    marque VARCHAR(30) NOT NULL ,
+    modele VARCHAR(30) NOT NULL,
+    annee INT NOT NULL,
+    carburant VARCHAR(30) NOT NULL,
+    couleur VARCHAR(30),
+    prix_jour_centimes INT NOT NULL,
+    kilometrage INT NOT NULL ,
+    CHECK (prix_jour_centimes >= 20000 and prix_jour_centimes <= 80000)
+);
+
+
+CREATE TABLE reservation (
+    id_reservation VARCHAR(10) PRIMARY KEY  ,
+    id_client VARCHAR(10) NOT NULL,
+    immatriculation VARCHAR(30) NOT NULL,
+    date_debut DATE NOT NULL ,
+    date_fin DATE NOT NULL,
+    prix_par_jour INT NOT NULL,
+    caution INT NOT NULL,
+    statut VARCHAR(30) DEFAULT 'en_attente' NOT NULL,
+    date_creation DATETIME NOT NULL,
+
+    UNIQUE (id_client, date_debut),
+
+    CHECK (date_fin > date_debut) ,
+    CHECK (caution >= 0 AND caution <= 500000),
+    CHECK (prix_par_jour >= 20000 AND prix_par_jour <= 80000) ,
+
+    CONSTRAINT check_statut CHECK (
+        statut in (
+            'en_attente' ,
+            'confirmee',
+            'en_cours',
+            'terminee',
+            'annulee'
+        )
+    ),
+    
+
+    FOREIGN KEY (id_client) REFERENCES clients(id_client),
+    FOREIGN KEY (immatriculation) REFERENCES vehicules(immatriculation)
+        ON DELETE RESTRICT ,
+);
+
+
+CREATE TABLE entretien (
+    id_entretien VARCHAR(10)  PRIMARY KEY  ,
+    immatriculation VARCHAR(30) NOT NULL,
+    le_type VARCHAR(50) NOT NULL,
+    date_prevue DATE NOT NULL,
+    date_realisee DATE,
+    cout_centimes INT NOT NULL,
+
+CHECK (cout_centimes >= 0 ) ,
+
+    FOREIGN KEY (immatriculation)
+        REFERENCES vehicules(immatriculation)
+);
+
+
+CREATE TABLE paiement (
+    id_paiement VARCHAR(10) PRIMARY KEY  ,
+    id_reservation VARCHAR(10) NOT NULL,
+    date_paiement DATE NOT NULL,
+    montant INT NOT NULL,
+    mode VARCHAR(30) NOT NULL,
+    CHECK (montant > 0) , 
+    CONSTRAINT check_mode CHECK(
+        mode in (
+            'especes',
+            'carte',
+            'virement'
+            )
+    ),
+    FOREIGN KEY (id_reservation) REFERENCES reservation(id_reservation)
+    ON DELETE CASCADE
+);
+
+
+
+
