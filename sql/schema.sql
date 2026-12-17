@@ -59,7 +59,7 @@ CREATE TABLE reservation (
 
     FOREIGN KEY (id_client) REFERENCES clients(id_client),
     FOREIGN KEY (immatriculation) REFERENCES vehicules(immatriculation)
-        ON DELETE RESTRICT ,
+        ON DELETE RESTRICT 
 );
 
 
