@@ -44,6 +44,7 @@ INSERT INTO reservation VALUES
 ("R021", (SELECT id_client FROM clients WHERE telephone = "678901207"), "55901-B-6", "2027-01-05", "2027-01-09", 45000, 300000, "en_attente", NOW()),
 ("R022", (SELECT id_client FROM clients WHERE telephone = "623456702"), "48213-A-6", "2027-01-15", "2027-01-17", 25000, 200000, "confirmee", NOW()),
 ("R024", (SELECT id_client FROM clients WHERE telephone = "667890106"), "51877-B-6", "2026-12-15", "2026-12-17", 30000, 200000, "confirmee", NOW());
+
 INSERT INTO entretien VALUES
 ("E01", "48213-A-6", "vidange", "2026-09-20", "2026-09-20", 45000),
 ("E02", "37129-D-6", "pneus", "2026-10-05", "2026-10-06", 180000),

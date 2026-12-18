@@ -37,3 +37,23 @@ WHERE prix_jour > (
     SELECT AVG(prix_jour)
     FROM vehicules
 );
+
+-- 6) Nombre de réservations par statut
+ select count(statut)
+ from reservation 
+ group by statut;
+
+-- 7) Clients ayant plus de 2 réservations
+select id_client , count(id_client)
+ from reservation 
+ group by id_client
+ having count(id_client) > 2 ;
+
+-- 8) Montant total des paiements par marque de véhicule
+SELECT marque , sum(montant)
+FROM vehicules v
+JOIN reservation r
+ON v.immatriculation = r.immatriculation
+JOIN paiement p
+ON r.id_reservation = p.id_reservation
+group by marque
