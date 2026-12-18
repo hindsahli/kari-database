@@ -1,3 +1,5 @@
+USE kari ;
+
 INSERT INTO clients VALUES
 ("C01", "El Amrani", "Karim", "612345601", "karim.elamrani@exemple.ma", "Nador", "2015-06-12" ),
 ("C02", "Benali", "Sara", "623456702", "sara.benali@exemple.ma", "Nador", "2019-03-04"),
