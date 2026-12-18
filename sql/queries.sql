@@ -56,4 +56,4 @@ JOIN reservation r
 ON v.immatriculation = r.immatriculation
 JOIN paiement p
 ON r.id_reservation = p.id_reservation
-group by marque
+group by marque ;
